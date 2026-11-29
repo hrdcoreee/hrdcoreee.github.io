@@ -1,13 +1,30 @@
 Package: com.hrdcoreee.tgliteperf
-Name: TGLitePerf
 Version: 1.0.0
 Architecture: iphoneos-arm64
-Description: Performance & battery tweak for Telegram/Swiftgram on older iPhones (disables heavy blur/glass, throttles emitters, disables live gallery camera, 30fps emoji).
 Maintainer: hrdcoreee
-Author: hrdcoreee
-Section: Tweaks
 Filename: ./debs/com.hrdcoreee.tgliteperf_1.0.0_rootless.deb
 Size: 41264
 MD5sum: 54646866862db7d4120f5a624266059c
 SHA1: 9ed25dd35a6938c6708453b0a4fefe618393dfec
 SHA256: 1373afe1072876655b0c0c830d68d5304cc22a9518060c862e3b1e4f62734dfb
+Section: Tweaks
+Description: Performance & battery tweak for Telegram/Swiftgram on older iPhones (disables heavy blur/glass, throttles emitters, disables live gallery camera, 30fps emoji).
+Author: hrdcoreee
+Name: TGLitePerf
+
+Package: com.senko.daemon
+Version: 4.5.0-stable
+Architecture: all
+Maintainer: sqmrak
+Depends: firmware (>= 4.3)
+Filename: ./debs/senko-v4.5.0-stable.deb
+Size: 28572828
+MD5sum: 8ab80cacb93ac65f5bd6c123d7562c25
+SHA1: d8d54ede4d771fb738285ec62ed3b767ad8a4d3c
+SHA256: 93bb4236ec68ab221536e2b2f56683505c591a9162271d0a47708b4f06c15d49
+Section: Networking
+Priority: optional
+Description: VLESS and AmneziaWG client for jailbroken iOS 4.3-16 (armv7 + arm64 + arm64e)
+Author: sqmrak
+Name: Senko
+
