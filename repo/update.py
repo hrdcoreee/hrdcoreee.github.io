@@ -15,7 +15,7 @@ Version: 1.0
 Codename: ios
 Architectures: iphoneos-arm iphoneos-arm64
 Components: main
-Description: Личный репозиторий для Sileo
+Description: 
 """
 
 def extract_control(deb_path):
