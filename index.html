@@ -1,1 +1,116 @@
-<p style="font-size: 40px;">shhh... let's not leak our hard work</p>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>hrdcoreee's repo</title>
+  <style>
+    :root {
+      --bg: #fafafa;
+      --fg: #111111;
+      --btn-bg: #2cb1bc;
+      --btn-hover: #249aa4;
+      --btn-fg: #ffffff;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0d0d0f;
+        --fg: #f5f5f7;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      padding: 24px;
+    }
+
+    main {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: clamp(2.25rem, 6vw, 3.5rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .sileo-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 32px;
+      border-radius: 18px;
+      background: var(--btn-bg);
+      color: var(--btn-fg);
+      text-decoration: none;
+      font-size: 1.25rem;
+      font-weight: 600;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .sileo-btn:hover {
+      background: var(--btn-hover);
+    }
+
+    .sileo-btn:active {
+      transform: scale(0.97);
+    }
+
+    .sileo-btn img {
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      flex-shrink: 0;
+    }
+
+    .main-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 24px;
+      border-radius: 14px;
+      background: rgb(255, 204, 0);
+      color: #111111;
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 600;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .main-btn:hover {
+      background: rgb(235, 188, 0);
+    }
+
+    .main-btn:active {
+      transform: scale(0.97);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>hrdcoreee's repo</h1>
+    <a class="sileo-btn" href="sileo://source/https://dolbaeb.cyou/repo/">
+      <img src="assets/sileo.png" alt="">
+      <span>add to sileo</span>
+    </a>
+    <a class="main-btn" href="https://hrdcoreee.ru">main page</a>
+  </main>
+</body>
+</html>
