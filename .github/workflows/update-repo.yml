@@ -5,7 +5,7 @@ on:
     branches:
       - main
     paths:
-      - 'debs/**'
+      - 'repo/debs/**'
       - '.github/workflows/update-repo.yml'
   workflow_dispatch:
 
@@ -26,7 +26,9 @@ jobs:
           sudo apt-get install -y dpkg-dev bzip2
 
       - name: Generate Packages and Release
+        working-directory: repo
         run: |
+          mkdir -p debs
           dpkg-scanpackages -m ./debs > Packages
           bzip2 -c9 Packages > Packages.bz2
           gzip -c9 Packages > Packages.gz
@@ -53,6 +55,7 @@ jobs:
           done
 
       - name: Commit and push updated index
+        working-directory: repo
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
