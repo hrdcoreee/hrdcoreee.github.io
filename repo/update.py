@@ -8,8 +8,8 @@ import ar
 
 DEBS_DIR = "debs"
 
-RELEASE_HEADER = """Origin: My Custom Repo
-Label: My Custom Repo
+RELEASE_HEADER = """Origin: 
+Label: hrdcoreee's repo
 Suite: stable
 Version: 1.0
 Codename: ios
