@@ -1,0 +1,16 @@
+Origin: My Custom Repo
+Label: My Custom Repo
+Suite: stable
+Version: 1.0
+Codename: ios
+Architectures: iphoneos-arm iphoneos-arm64
+Components: main
+Description: Личный репозиторий для Sileo
+MD5Sum:
+ 7b9e6d96c4dc62bdd61d0db7c7fa65d4 558 Packages
+ 00d147a7d832721be5d7a215579e20c0 434 Packages.bz2
+ cb16cf2a0fdbeddb5d0c77ae5c926af8 406 Packages.gz
+SHA256:
+ b32696919f763ded8c4a0e21eae3a7254d6b2fe9f3f502f6bb9fb4cf37025a22 558 Packages
+ 3e1fc2cc55a0d21b303b629181084599caca7d78a37e3032690c3505b8ec848a 434 Packages.bz2
+ a5a7dd0e1f59486e359aa2a2f8d4da97d5ffb75336226c250eae280a685a1f44 406 Packages.gz
