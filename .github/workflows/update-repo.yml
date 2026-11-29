@@ -1,0 +1,63 @@
+name: Update APT Repository
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'debs/**'
+      - '.github/workflows/update-repo.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-repo:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install dpkg-dev
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y dpkg-dev bzip2
+
+      - name: Generate Packages and Release
+        run: |
+          dpkg-scanpackages -m ./debs > Packages
+          bzip2 -c9 Packages > Packages.bz2
+          gzip -c9 Packages > Packages.gz
+
+          cat << 'EOF' > Release
+          Origin: hrdcoreee's Repo
+          Label: hrdcoreee's Repo
+          Suite: stable
+          Version: 1.0
+          Codename: ios
+          Architectures: iphoneos-arm iphoneos-arm64
+          Components: main
+          Description: 
+          EOF
+
+          echo "MD5Sum:" >> Release
+          for f in Packages Packages.bz2 Packages.gz; do
+            echo " $(md5sum "$f" | cut -d' ' -f1) $(wc -c < "$f" | tr -d ' ') $f" >> Release
+          done
+
+          echo "SHA256:" >> Release
+          for f in Packages Packages.bz2 Packages.gz; do
+            echo " $(sha256sum "$f" | cut -d' ' -f1) $(wc -c < "$f" | tr -d ' ') $f" >> Release
+          done
+
+      - name: Commit and push updated index
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Packages Packages.bz2 Packages.gz Release
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: update repository index [skip ci]"
+            git push
+          fi
