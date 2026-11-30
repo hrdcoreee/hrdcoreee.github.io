@@ -28,3 +28,19 @@ Description: VLESS and AmneziaWG client for jailbroken iOS 4.3-16 (armv7 + arm64
 Author: sqmrak
 Name: Senko
 
+Package: com.shiro.daemon
+Version: 1.3.0-stable
+Architecture: all
+Maintainer: sqmrak
+Depends: firmware (>= 5.0), firmware (<< 12.0) | ellekit
+Filename: ./debs/shiro-v1.3.0-stable.deb
+Size: 8009562
+MD5sum: eb7e94fd527b3d985d9b6f3e1c10a5ce
+SHA1: 7a8116b7bfeef1b82205b824d561917a77995513
+SHA256: 789fdb3585958f5e113f00afa5b3533e28ddcbd3e7f53467173a1dfce8dd7a29
+Section: Networking
+Priority: optional
+Description: Cloudflare WARP client for jailbroken iOS 5 and later
+Author: sqmrak
+Name: Shiro
+
